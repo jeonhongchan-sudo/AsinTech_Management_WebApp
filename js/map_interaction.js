@@ -246,7 +246,11 @@ export async function openMemoPopup(feature) {
 
     const kakaoDest = encodeURIComponent(`${lat.toFixed(6)}-${lon.toFixed(6)}`);
     const tmapDest = encodeURIComponent(`${lat.toFixed(6)}, ${lon.toFixed(6)}`);
-    const mapLinksHtml = `<div style="margin-top:10px; padding-top:8px; border-top:1px solid #eee; display:flex; gap:5px;"><a href="tmap://route?goalname=${tmapDest}&goalx=${lon}&goaly=${lat}" class="btn btn-outline" style="flex:1; padding:4px; font-size:11px;">T맵</a><a href="https://map.kakao.com/link/map/${kakaoDest},${lat},${lon}" target="_blank" class="btn btn-outline" style="flex:1; padding:4px; font-size:11px; background:#FFEB00;">카카오</a><a href="https://m.map.naver.com/map.nhn?lat=${lat}&lng=${lon}&level=12&pin=1" target="_blank" class="btn btn-outline" style="flex:1; padding:4px; font-size:11px; background:#03C75A; color:white;">네이버</a></div>`;
+    const tmapRoute = `route?goalname=${tmapDest}&goalx=${lon}&goaly=${lat}`;
+    const tmapHref = /Android/i.test(navigator.userAgent)
+        ? `intent://${tmapRoute}#Intent;scheme=tmap;package=com.skt.tmap.ku;S.browser_fallback_url=${encodeURIComponent('https://play.google.com/store/apps/details?id=com.skt.tmap.ku')};end`
+        : `tmap://${tmapRoute}`;
+    const mapLinksHtml = `<div style="margin-top:10px; padding-top:8px; border-top:1px solid #eee; display:flex; gap:5px;"><a href="${tmapHref}" class="btn btn-outline" style="flex:1; padding:4px; font-size:11px;">T맵</a><a href="https://map.kakao.com/link/map/${kakaoDest},${lat},${lon}" target="_blank" class="btn btn-outline" style="flex:1; padding:4px; font-size:11px; background:#FFEB00;">카카오</a><a href="https://m.map.naver.com/map.nhn?lat=${lat}&lng=${lon}&level=12&pin=1" target="_blank" class="btn btn-outline" style="flex:1; padding:4px; font-size:11px; background:#03C75A; color:white;">네이버</a></div>`;
 
     const isAdmin = state.adminUser && state.currentUser?.toLowerCase() === state.adminUser.toLowerCase();
     const canDelete = isAdmin || state.isRoomManager || (existingMemo && existingMemo.username === state.currentUser);
