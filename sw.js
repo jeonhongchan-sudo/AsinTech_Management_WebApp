@@ -1,4 +1,4 @@
-const CACHE_NAME = 'asintech-static-v2';
+const CACHE_NAME = 'asintech-static-v4';
 const APP_SHELL = [
   './',
   './index.html',

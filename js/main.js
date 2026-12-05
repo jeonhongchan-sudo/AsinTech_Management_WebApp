@@ -224,9 +224,15 @@ export function switchTab(tabName) {
   document.getElementById(`${tabName}-tab`).classList.add('active');
   
   if (tabName === 'guidelines') {
-    const uis = document.getElementById('uisCodeTableContainer');
-    const rtk = document.getElementById('networkRtkContainer');
-    if (uis.style.display !== 'block' && rtk.style.display !== 'block') selectGuideline('road');
+    const hasVisibleGuideline = [
+      'publicSurveyRegContainer',
+      'materialAbbrContainer',
+      'roadLedgerTocContainer',
+      'uisCodeTableContainer',
+      'faqContainer',
+      'nonConformityContainer'
+    ].some(id => document.getElementById(id).style.display === 'block');
+    if (!hasVisibleGuideline) selectGuideline('publicSurveyReg');
   }
 
   if (tabName === 'memos') {

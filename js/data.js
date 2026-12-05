@@ -214,121 +214,6 @@ export const PDF_TOC_DATA = {
       ]
 };
 
-export const NETWORK_RTK_DATA = {
-  "title": "국토지리정보원 네트워크RTK 서비스 변경 안내",
-  "effectiveDate": "<시행일 : '22. 5. 2. 09시>",
-  "sections": [
-    {
-      "sectionNumber": 1,
-      "heading": "네트워크RTK(VRS, FKP) 주소변경!",
-      "details": [
-        "VRS 서비스 접속 주소(URL) 변경 : RTS1.ngii.go.kr",
-        "FKP 서비스 접속주소(URL), 포트 변경: RTS2.ngii.go.kr"
-      ],
-      "note": "* 접속포트는 2201에서 2101로 변경",
-      "addressChangeTable": [
-        {
-          "before": "vrs3.ngii.go.kr : 2101 (Trimble 社 PIVOT)",
-          "after": "RTS1.ngii.go.kr : 2101 (Trimble 社 PIVOT)"
-        },
-        {
-          "before": "fkp.ngii.go.kr : 2201 (Geo++ 社 GNSMART2)",
-          "after": "RTS2.ngii.go.kr : 2101 (Geo++ 社 GNSMART2)"
-        }
-      ]
-    },
-    {
-      "sectionNumber": 2,
-      "heading": "네트워크RTK 서비스명칭 변경!",
-      "subHeading": "서비스명칭의 통합·정리, 직관적인 명칭으로 변경!",
-      "note": "* RTCM 3.2 는 Multi-GNSS 이용 가능",
-      "serviceNameChangeTable": [
-        {
-          "connectionAddress": "RTS1.ngii.go.kr : 2101 (Trimble 社 PIVOT)",
-          "serviceNameBefore": "VRS-RTCM31",
-          "serviceNameAfter": "VRS-RTCM31(통합)",
-          "serviceContent": "VRS, RTCM 3.1",
-          "publicSurveyPerformanceReviewAvailability": "O"
-        },
-        {
-          "connectionAddress": "RTS1.ngii.go.kr : 2101 (Trimble 社 PIVOT)",
-          "serviceNameBefore": "VRS-CMRPlus",
-          "serviceNameAfter": "VRS-CMRx",
-          "serviceContent": "VRS, CMRx",
-          "publicSurveyPerformanceReviewAvailability": "O"
-        },
-        {
-          "connectionAddress": "RTS1.ngii.go.kr : 2101 (Trimble 社 PIVOT)",
-          "serviceNameBefore": "VRS-CMRx",
-          "serviceNameAfter": "VRS-CMRx",
-          "serviceContent": "VRS, CMRx",
-          "publicSurveyPerformanceReviewAvailability": "O"
-        },
-        {
-          "connectionAddress": "RTS1.ngii.go.kr : 2101 (Trimble 社 PIVOT)",
-          "serviceNameBefore": "VRS-CMR",
-          "serviceNameAfter": "VRS-CMRx",
-          "serviceContent": "VRS, CMRx",
-          "publicSurveyPerformanceReviewAvailability": "O"
-        },
-        {
-          "connectionAddress": "RTS1.ngii.go.kr : 2101 (Trimble 社 PIVOT)",
-          "serviceNameBefore": "VRS-RTCM23",
-          "serviceNameAfter": "VRS-RTCM23(통합)",
-          "serviceContent": "VRS, RTCM 2.3",
-          "publicSurveyPerformanceReviewAvailability": "O"
-        },
-        {
-          "connectionAddress": "RTS1.ngii.go.kr : 2101 (Trimble 社 PIVOT)",
-          "serviceNameBefore": "SB_AutoSelection_RTCM32",
-          "serviceNameAfter": "RTK-RTCM32",
-          "serviceContent": "Single-RTK, RTCM 3.2",
-          "publicSurveyPerformanceReviewAvailability": "X"
-        },
-        {
-          "connectionAddress": "RTS1.ngii.go.kr : 2101 (Trimble 社 PIVOT)",
-          "serviceNameBefore": "SB_AutoSelection_CMRx",
-          "serviceNameAfter": "RTK-RTCM32",
-          "serviceContent": "Single-RTK, RTCM 3.2",
-          "publicSurveyPerformanceReviewAvailability": "X"
-        },
-        {
-          "connectionAddress": "RTS2.ngii.go.kr : 2101 (Geo++ 社 GNSMART2)",
-          "serviceNameBefore": "VRS_V31",
-          "serviceNameAfter": "VRS-RTCM31",
-          "serviceContent": "VRS, RTCM 3.1",
-          "publicSurveyPerformanceReviewAvailability": "O"
-        },
-        {
-          "connectionAddress": "RTS2.ngii.go.kr : 2101 (Geo++ 社 GNSMART2)",
-          "serviceNameBefore": "VRS_V32",
-          "serviceNameAfter": "VRS-RTCM32",
-          "serviceContent": "VRS, RTCM 3.2",
-          "publicSurveyPerformanceReviewAvailability": "O"
-        },
-        {
-          "connectionAddress": "RTS2.ngii.go.kr : 2101 (Geo++ 社 GNSMART2)",
-          "serviceNameBefore": "FKP_V31",
-          "serviceNameAfter": "FKP-RTCM31",
-          "serviceContent": "FKP, RTCM 3.1",
-          "publicSurveyPerformanceReviewAvailability": "O"
-        },
-        {
-          "connectionAddress": "RTS2.ngii.go.kr : 2101 (Geo++ 社 GNSMART2)",
-          "serviceNameBefore": "SSRG",
-          "serviceNameAfter": "SSR-SSRG",
-          "serviceContent": "SSR, SSRG(State Space Representation)",
-          "publicSurveyPerformanceReviewAvailability": "X"
-        }
-      ]
-    }
-  ],
-  "footer": {
-    "organization": "국토지리정보원",
-    "contact": "문의전화 : 위치기준과 031) 210-2652, 5, 6"
-  }
-};
-
 export const NON_CONFORMITY_CASES_DATA = {
   "title": "공공측량 성과심사 부적합 사례집",
   "subtitle": "지하시설물도 (Underground Facilities Map)",
@@ -405,57 +290,6 @@ export const NON_CONFORMITY_CASES_DATA = {
         { "cause": "관측 정밀도/시간 미준수", "solution": "Network RTK 세션 교차 및 관측 시간 준수하여 재측량" },
         { "cause": "수준측량 허용오차 초과", "solution": "전체 또는 일부 구간 재측량하여 오차 범위 내 성과 확보" },
         { "cause": "시설물 누락/오기", "solution": "정위치 편집 파일 검토 및 현장 일치 여부 확인 후 수정" }
-      ]
-    }
-  ]
-};
-
-export const NUMERIC_MAP_DATA = {
-  "title": "수치지도 도엽번호 안내",
-  "pdfUrl": "https://drive.google.com/file/d/1-TI3CJ1kR5uTOi1Zjs1EWcreqWsAlR9v/view?usp=drive_link",
-  "content": [
-    {
-      "heading": "수치지도 도엽번호 체계 개요",
-      "text": "수치지도의 도엽번호는 축척에 따라 고유한 번호 체계를 가지고 있습니다. 이를 통해 지도의 위치와 범위를 식별할 수 있습니다."
-    },
-    {
-      "heading": "주요 축척별 도엽번호 구성",
-      "table": [
-        { "scale": "1:50,000", "example": "NJ52-9-19", "desc": "국가 기본도, 지형도 (경위도 좌표 기반)" },
-        { "scale": "1:25,000", "example": "NJ52-9-19-1", "desc": "1:50,000 도엽을 4등분 (1~4)" },
-        { "scale": "1:5,000", "example": "377051", "desc": "6자리 숫자 (도엽명 포함)" },
-        { "scale": "1:1,000", "example": "37705199", "desc": "8자리 숫자 (지하시설물도 등)" }
-      ]
-    }
-  ]
-};
-
-export const GNSS_NOTICE_DATA = {
-  "title": "공공측량 GNSS 관측 방식 주의사항",
-  "pdfUrl": "https://drive.google.com/file/d/1TaJS8taKPYRB9MBTTm2Irh6j1f0gSue8/view?usp=drive_link",
-  "mainNotice": {
-    "text": "GNSS장비에 탑재된 기능*(IMU, 카메라, 레이저 등)을 활용하여 GNSS 수신기를 연직방향으로 세우지 않는 등 위치를 결정하는 GNSS 관측 방식은 공공측량 작업규정에서 정한 관측방식이 아닙니다.",
-    "footnote": "* 기능 : IMU(Inertial Measurement Unit), 카메라, 레이저 측정기기 등",
-    "warning": "이 경우 공공측량 성과심사 시 부적합 처리됨을 알려드립니다."
-  },
-  "checkpoints": [
-    "GNSS 수신기는 반드시 연직방향(수직)으로 세워서 관측해야 합니다.",
-    "기울어진 상태에서의 관측(Tilt 보정 등)은 공공측량에서 인정되지 않습니다.",
-    "카메라, 레이저 등을 이용한 간접 측정 방식은 허용되지 않습니다."
-  ],
-  "regulations": [
-    {
-      "title": "「공공측량 작업규정」 제8조",
-      "content": [
-        "① 수행자는 법 제92조 제1항 및 시행령 제97조 제1항에 따른 측량기기를 공공측량에 사용하는 때에는 성능검사를 마친 기기를 사용한다."
-      ],
-      "note": "* 성능검사의 기준, 방법 및 절차 등이 정확해야 함"
-    },
-    {
-      "title": "「공공측량 작업규정」 제206조",
-      "content": [
-        "② 안테나 폴은 선점한 측점 위에 정확히 위치시킨다.",
-        "③ 안테나 폴은 지지대를 이용하여 고정하고 연직방향으로 조정한다."
       ]
     }
   ]
@@ -791,34 +625,6 @@ export const PUBLIC_SURVEY_FAQ_DATA = {
   ]
 };
 
-export const REGULATION_REVISION_DATA = {
-  "documentTitle": "공공측량 작업규정 개정('25.4.23.) 안내",
-  "subHeader": "공공측량에서 네트워크 RTK 방식의 현황측량 개선(표고 측량)",
-  "description": "공공측량 중 현황측량에서 네트워크 RTK를 이용한 높이(표고) 측량 시 기존에는 최소 5개(5kmx5km 기준) 국가기준점 등에서 네트워크 RTK 측량을 통해 타원체고 산출 및 지역 지오이드고를 산정하였으나, 새로운 지오이드모델(KNGeoid24)이 개발되면서 최신의 합성 지오이드모델을 활용하여 네트워크 RTK 방식으로 높이(표고)를 실시간으로 측량 가능하도록 공공측량 작업규정 개정",
-  "revisionComparison": [
-    {
-      "phase": "개정 전",
-      "phaseEnglish": "Before Revision",
-      "details": [
-        "최소 5개(5kmx5km 기준) 기준점 등 필요",
-        "네트워크 RTK 측량으로 타원체고 산출",
-        "기준점 등 표고를 감하여 지역 지오이드고 산정"
-      ]
-    },
-    {
-      "phase": "개정 후",
-      "phaseEnglish": "After Revision",
-      "details": [
-        "최신 합성 지오이드모델(KNGeoid24 등) 사용",
-        "현황측량에서 실시간 높이(표고) 측량 가능",
-        "단, 합성 지오이드모델 활용이 어려운 경우 기존 방식 적용"
-      ]
-    }
-  ],
-  "footerNote": "자세한 사항은 국토정보플랫폼(https://map.ngii.go.kr/ms/mesrInfo/geoidIntro.do)을 참고하시기 바랍니다.",
-  "referenceUrl": "https://map.ngii.go.kr/ms/mesrInfo/geoidIntro.do"
-};
-
 export const MATERIAL_ABBREVIATION_DATA = {
   "documentTitle": "[ 별표 36 ] 지하시설물 제원 표기방법 및 재질약어표",
   "tables": [
@@ -1021,12 +827,9 @@ export const PUBLIC_SURVEY_REGULATIONS_DATA = {
 /** [추가] 통합 지침서 레지스트리 (검색 및 메뉴 구성용) */
 export const GUIDELINE_REGISTRY = [
     { id: 'publicSurveyReg', name: "공공측량 작업규정 본문", data: PUBLIC_SURVEY_REGULATIONS_DATA },
-    { id: 'faq', name: "공공측량제도 FAQ", data: PUBLIC_SURVEY_FAQ_DATA },
-    { id: 'uis', name: "지하시설물 측량 코드표", data: UIS_DATA },
     { id: 'materialAbbr', name: "지하시설물 재질약어표", data: MATERIAL_ABBREVIATION_DATA },
-    { id: 'nonConformity', name: "공공측량 성과심사 부적합 사례", data: NON_CONFORMITY_CASES_DATA },
-    { id: 'regulationRevision', name: "공공측량 작업규정 개정 안내", data: REGULATION_REVISION_DATA },
-    { id: 'rtk', name: "네트워크RTK 서비스 안내", data: NETWORK_RTK_DATA },
-    { id: 'numericMap', name: "수치지도 도엽번호 안내", data: NUMERIC_MAP_DATA },
-    { id: 'gnssNotice', name: "GNSS 관측 방식 주의사항", data: GNSS_NOTICE_DATA }
+    { id: 'road', name: "도로대장 작성지침", data: PDF_TOC_DATA },
+    { id: 'uis', name: "UIS 시설물 측량 코드표", data: UIS_DATA },
+    { id: 'faq', name: "공공측량 FAQ", data: PUBLIC_SURVEY_FAQ_DATA },
+    { id: 'nonConformity', name: "공공측량 부적합 사례", data: NON_CONFORMITY_CASES_DATA }
 ];

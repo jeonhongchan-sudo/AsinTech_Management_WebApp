@@ -259,23 +259,23 @@
               <!-- [추가] 드롭다운 메뉴 패널 -->
               <div id="mapMenuDropdown" class="map-menu-dropdown" style="display:none;">
                   <div class="map-menu-item">
-                      <span>지도 켜기/끄기</span>
+                      <span>지도 활성화</span>
                       <label class="switch"><input type="checkbox" id="chkMap" checked onchange="toggleBackgroundMap(this.checked)"><span class="slider"></span></label>
                   </div>
                   <div class="map-menu-item">
-                      <span>마커 켜기/끄기</span>
+                      <span>마커 활성화</span>
                       <label class="switch"><input type="checkbox" id="chkMarkers" checked onchange="toggleMarkers(this.checked)"><span class="slider"></span></label>
                   </div>
                   <div class="map-menu-item">
-                      <span>선레이어 명 켜기/끄기</span>
+                      <span>선레이어 명 활성화</span>
                       <label class="switch"><input type="checkbox" id="chkLineLabels" onchange="toggleLineLabels(this.checked)"><span class="slider"></span></label>
                   </div>
                   <div class="map-menu-item">
-                      <span>ID 활성화</span>
+                      <span>메모 ID 활성화</span>
                       <label class="switch"><input type="checkbox" id="chkMemoId" onchange="window.toggleMemoIds(this.checked)"><span class="slider"></span></label>
                   </div>
                   <div class="map-menu-item">
-                      <span>브이월드(VWorld) 사용</span>
+                      <span>브이월드 활성화</span>
                       <label class="switch"><input type="checkbox" id="chkVWorld" checked onchange="window.switchMapProvider(this.checked)"><span class="slider green"></span></label>
                   </div>
                   <div class="map-menu-item">
@@ -290,6 +290,10 @@
                       <span id="btnSearchPoints">포인트 검색</span>
                       <span style="font-size: 16px;">🔍</span>
                   </div>
+                  <a class="map-menu-item" href="https://gis-editor.pages.dev/" target="_blank" rel="noopener noreferrer" style="text-decoration:none; color:inherit;">
+                      <span>Web Gis Editor</span>
+                      <span style="font-size: 16px;">↗</span>
+                  </a>
               </div>
             </div>
         </div>
@@ -336,45 +340,29 @@
           <!-- 사이드바 (목록) -->
           <div class="guidelines-sidebar">
             <div class="sidebar-header">지침서 목록</div>
-            <button class="guide-menu-item active" id="menu-guide-road" onclick="selectGuideline('road')">도로대장 작성지침</button>
-            <button class="guide-menu-item" id="menu-guide-rtk" onclick="selectGuideline('rtk')">네트워크RTK 변경안내</button>
-            <button class="guide-menu-item" id="menu-guide-numericMap" onclick="selectGuideline('numericMap')">수치지도 도엽번호</button>
-            <button class="guide-menu-item" id="menu-guide-uis" onclick="selectGuideline('uis')">UIS 시설물 측량 코드표</button>
-            <button class="guide-menu-item" id="menu-guide-nonConformity" onclick="selectGuideline('nonConformity')">공공측량 부적합 사례</button>
-            <button class="guide-menu-item" id="menu-guide-gnssNotice" onclick="selectGuideline('gnssNotice')">GNSS 관측 방식 고지</button>
-            <button class="guide-menu-item" id="menu-guide-faq" onclick="selectGuideline('faq')">공공측량제도 FAQ</button>
-            <button class="guide-menu-item" id="menu-guide-regulationRevision" onclick="selectGuideline('regulationRevision')">공공측량작업 규정 개정 안내</button>
+            <button class="guide-menu-item active" id="menu-guide-publicSurveyReg" onclick="selectGuideline('publicSurveyReg')">공공측량 작업 규정</button>
             <button class="guide-menu-item" id="menu-guide-materialAbbr" onclick="selectGuideline('materialAbbr')">지하시설물 제원표기방법/재질약어표</button>
-            <button class="guide-menu-item" id="menu-guide-publicSurveyReg" onclick="selectGuideline('publicSurveyReg')">공공측량 작업 규정</button>
+            <button class="guide-menu-item" id="menu-guide-road" onclick="selectGuideline('road')">도로대장 작성지침</button>
+            <button class="guide-menu-item" id="menu-guide-uis" onclick="selectGuideline('uis')">UIS 시설물 측량 코드표</button>
+            <button class="guide-menu-item" id="menu-guide-faq" onclick="selectGuideline('faq')">공공측량 FAQ</button>
+            <button class="guide-menu-item" id="menu-guide-nonConformity" onclick="selectGuideline('nonConformity')">공공측량 부적합 사례</button>
           </div>
 
           <!-- 메인 콘텐츠 (내용) -->
           <div class="guidelines-content">
-            <h3 id="currentPdfTitle" style="margin-bottom: 20px; padding-bottom: 10px; border-bottom: 2px solid #007bff; color: #333;">2024 도로대장 작성 지침</h3>
+            <h3 id="currentPdfTitle" style="margin-bottom: 20px; padding-bottom: 10px; border-bottom: 2px solid #007bff; color: #333;">공공측량 작업규정 본문</h3>
         
         <!-- UIS 코드표 -->
         <div id="uisCodeTableContainer" style="display:none; overflow-x: auto;"></div>
         
-        <!-- 네트워크 RTK 안내 -->
-        <div id="networkRtkContainer" style="display:none; overflow-x: auto;"></div>
-
         <!-- 도로대장 작성지침 목차 (PDF 뷰어 대체) -->
         <div id="roadLedgerTocContainer" style="display:none; overflow-x: auto;"></div>
 
         <!-- 공공측량 부적합 사례 -->
         <div id="nonConformityContainer" style="display:none; overflow-x: auto;"></div>
 
-        <!-- 수치지도 도엽번호 -->
-        <div id="numericMapContainer" style="display:none; overflow-x: auto;"></div>
-
-        <!-- GNSS 관측 방식 고지 -->
-        <div id="gnssNoticeContainer" style="display:none; overflow-x: auto;"></div>
-
         <!-- 공공측량제도 FAQ -->
         <div id="faqContainer" style="display:none; overflow-x: auto;"></div>
-
-        <!-- 공공측량작업 규정 개정 안내 -->
-        <div id="regulationRevisionContainer" style="display:none; overflow-x: auto;"></div>
 
         <!-- 지하시설물 제원표기/재질약어표 -->
         <div id="materialAbbrContainer" style="display:none; overflow-x: auto;"></div>

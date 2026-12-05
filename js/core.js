@@ -1,14 +1,14 @@
 // e:\Program\SelfProgram\아신테크\js\core.js
 
 export const API_URL = "https://script.google.com/macros/s/AKfycbyBjiUmdE_ISu1Uk-3zwb75owaRWNIyRZu-RgAqmvxvvAho8RsGotvqF4PnHZ34_1r6/exec";
-export const R2_BASE_URL = "https://pub-64820218d8b845c7860fb4ea3b6d7ec3.r2.dev"; 
+export const R2_BASE_URL = "https://pub-64820218d8b845c7860fb4ea3b6d7ec3.r2.dev";
 
 // [추가] Cloudflare Worker 설정
 export const WORKER_URL = "https://asin-r2-worker.jeonhongchan.workers.dev"; // 본인의 Worker 주소로 변경하세요
 export const WORKER_AUTH_KEY = "asin_tech_secret_2024"; // Worker 환경변수에 설정한 값과 동일하게 입력하세요
 
 // [수정] 아래 주소의 [YOUR_PROJECT_ID]를 실제 Supabase 프로젝트 ID(예: abcdefghijklmnopqrst)로 반드시 변경해야 합니다.
-const PROJECT_ID = "oukpobmfdubzsftvdxgp"; 
+const PROJECT_ID = "oukpobmfdubzsftvdxgp";
 export const SUPABASE_FUNCTIONS_URL = `https://${PROJECT_ID}.supabase.co/functions/v1`;
 
 // 전역 상태 관리
@@ -47,11 +47,11 @@ export const state = {
 };
 
 // 유틸리티 함수
-export function showAlert(m, t='success') { 
-    const a = document.getElementById('alertArea'); 
-    if(a) {
-        a.innerHTML=`<div class="alert alert-${t}">${m}</div>`; 
-        setTimeout(()=>a.innerHTML='', 3000); 
+export function showAlert(m, t = 'success') {
+    const a = document.getElementById('alertArea');
+    if (a) {
+        a.innerHTML = `<div class="alert alert-${t}">${m}</div>`;
+        setTimeout(() => a.innerHTML = '', 3000);
     }
 }
 
@@ -59,7 +59,7 @@ export function generateUUID() {
     if (typeof crypto !== 'undefined' && crypto.randomUUID) {
         return crypto.randomUUID();
     }
-    return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function(c) {
+    return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function (c) {
         var r = Math.random() * 16 | 0, v = c == 'x' ? r : (r & 0x3 | 0x8);
         return v.toString(16);
     });
