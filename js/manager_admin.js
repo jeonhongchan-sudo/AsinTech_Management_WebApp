@@ -1,5 +1,6 @@
 // e:\Program\SelfProgram\아신테크\js\manager_admin.js
 import { state, callSupabaseDirect, showAlert, WORKER_URL, WORKER_AUTH_KEY } from './core.js';
+import { deleteR2PhotoVersions } from './manager_photos.js';
 
 // --- Admin Manager ---
 export function openAdminPage() {
@@ -203,16 +204,20 @@ export async function roomCreateProject() {
 
 export async function roomDeleteProject(id, name) {
     if (!state.isRoomManager) return alert("방장 권한이 필요합니다.");
-    if (!confirm(`'${name}' 프로젝트를 삭제하시겠습니까?\n이 프로젝트와 연결된 모든 CAD 파일 및 객체 정보가 삭제됩니다.`)) return;
+    if (!confirm(`'${name}' 프로젝트를 삭제하시겠습니까?\n이 프로젝트와 연결된 모든 CAD 파일, 메모, 사진이 삭제됩니다.`)) return;
     try {
-        const cadFiles = await callSupabaseDirect(`cad_files?project_id=eq.${id}&select=file_path`);
+        const [cadFiles, photos, memos] = await Promise.all([
+            callSupabaseDirect(`cad_files?project_id=eq.${id}&select=file_path`),
+            callSupabaseDirect(`photos?cad_project_id=eq.${id}&select=file_url`),
+            callSupabaseDirect(`memos?project_id=eq.${id}&image_url=not.is.null&select=image_url`)
+        ]);
 
+        // 1. R2 CAD 파일 삭제
         if (cadFiles && cadFiles.length > 0) {
             for (const file of cadFiles) {
                 if (file.file_path) {
                     try {
-                        const filePath = file.file_path;
-                        await fetch(`${WORKER_URL}/${encodeURIComponent(filePath)}`, {
+                        await fetch(`${WORKER_URL}/${encodeURIComponent(file.file_path)}`, {
                             method: 'DELETE',
                             headers: { 'Authorization': WORKER_AUTH_KEY }
                         });
@@ -222,9 +227,35 @@ export async function roomDeleteProject(id, name) {
                 }
             }
         }
+
+        // 2. R2 사진 파일 삭제 (일반 사진 + 메모 첨부 사진)
+        const photoUrls = [];
+        if (photos && photos.length > 0) {
+            photos.forEach(p => { if (p.file_url) photoUrls.push(p.file_url); });
+        }
+        if (memos && memos.length > 0) {
+            memos.forEach(m => {
+                if (m.image_url) {
+                    String(m.image_url).split(',').map(u => u.trim()).filter(Boolean).forEach(u => photoUrls.push(u));
+                }
+            });
+        }
+        for (const url of photoUrls) {
+            try {
+                await deleteR2PhotoVersions(url);
+            } catch (r2Err) {
+                console.warn(`R2 사진 삭제 실패 (${url}):`, r2Err);
+            }
+        }
+
+        // 3. Supabase 데이터 삭제 (사진, 메모, 공유권한, CAD파일, 프로젝트)
+        await callSupabaseDirect(`photos?cad_project_id=eq.${id}`, 'DELETE');
+        await callSupabaseDirect(`memos?project_id=eq.${id}`, 'DELETE');
+        await callSupabaseDirect(`project_shares?project_id=eq.${id}`, 'DELETE');
         await callSupabaseDirect(`cad_files?project_id=eq.${id}`, 'DELETE');
         await callSupabaseDirect(`cad_projects?id=eq.${id}`, 'DELETE');
-        showAlert("프로젝트가 삭제되었습니다.");
+
+        showAlert("프로젝트 및 관련 메모/사진이 모두 삭제되었습니다.");
         loadRoomProjectData();
     } catch (e) { showAlert("삭제 실패", "error"); }
 }
